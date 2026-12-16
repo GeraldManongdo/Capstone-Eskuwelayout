@@ -30,8 +30,7 @@ function exitAiChatNavigation(){
 }
 
 function showAddQuiz(){
-    aiChatContainer.style.display = "none";
-    todoContainer.style.display = "none"; 
+    closeWorkspacePanels();
     addingQuizContainer.style.display = "block";
 }
 function exitAddQuiz(){
@@ -40,15 +39,10 @@ function exitAddQuiz(){
 
 
 function showTodoContainer() {
-    if (aiChatContainer.style.display === "block" || aiChatContainer.style.display === "" || todoContainer.style.display === "" || todoContainer.style.display === "none") {
-        aiChatContainer.style.display = "none";
-        todoContainer.style.display = "block"; 
-        addingQuizContainer.style.display = "none";
-    } else {
-        todoContainer.style.display = "none";
-    }
-    localStorage.setItem('aiChatDisplay', aiChatContainer.style.display);
-    localStorage.setItem('todoDisplay', todoContainer.style.display); // Fixed localStorage key
+    const shouldOpen = todoContainer.style.display !== "block";
+    closeWorkspacePanels();
+    todoContainer.style.display = shouldOpen ? "block" : "none";
+    closeWorkspaceSidebarOnMobile();
 }
 
 function exitTodoContainer(){
@@ -57,20 +51,38 @@ function exitTodoContainer(){
 }
 
 function showNavigationHeaderContainer(){
-    if (navbar.style.display === "none" || navbar.style.display === "") {
-        navbar.style.display = "block";
+    if (window.matchMedia('(max-width: 900px)').matches) {
+        navbar.classList.toggle('is-open');
+        document.body.classList.toggle('sidebar-open', navbar.classList.contains('is-open'));
     } else {
-        navbar.style.display = "none";
+        document.body.classList.toggle('sidebar-collapsed');
     }
-    localStorage.setItem('navbarDisplay', navbar.style.display);
 }
 
 function exitNavigationHeaderContainer(){
-    navbar.style.display = "none";
-    localStorage.setItem('navbarDisplay', navbar.style.display);
+    if (window.matchMedia('(max-width: 900px)').matches) {
+        closeWorkspaceSidebarOnMobile();
+    } else {
+        document.body.classList.add('sidebar-collapsed');
+    }
+}
+
+function closeWorkspaceSidebarOnMobile() {
+    if (window.matchMedia('(max-width: 900px)').matches) {
+        navbar.classList.remove('is-open');
+        document.body.classList.remove('sidebar-open');
+    }
+}
+
+function closeWorkspacePanels() {
+    aiChatContainer.style.display = "none";
+    todoContainer.style.display = "none";
+    addingQuizContainer.style.display = "none";
 }
 
 function showCalendarContainer() {
+        closeWorkspacePanels();
+        closeWorkspaceSidebarOnMobile();
         notesBodyContainer.style.display = "none";
         calendarSection.style.display = "flex"; 
         quizSection.style.display = "none";
@@ -79,6 +91,8 @@ function showCalendarContainer() {
 
 
 function showqQuizContainer() {
+    closeWorkspacePanels();
+    closeWorkspaceSidebarOnMobile();
     notesBodyContainer.style.display = "none";
     calendarSection.style.display = "none"; 
     quizSection.style.display = "block";
@@ -87,14 +101,18 @@ function showqQuizContainer() {
 }
 
 function showNotesContainer() {
+    closeWorkspacePanels();
+    closeWorkspaceSidebarOnMobile();
     notesBodyContainer.style.display = "block";
     calendarSection.style.display = "none"; 
     quizSection.style.display = "none"; 
     addingNotesBody.style.display = "none"; 
 }
 function showSettings(){
+    closeWorkspaceSidebarOnMobile();
+    closeWorkspacePanels();
     settingContainer.style.display = "flex";
-    navbar.style.display = "none";
+    document.body.classList.remove('sidebar-collapsed');
 }
 function closeSettings(){
     settingContainer.style.display = "none";
@@ -109,19 +127,8 @@ function showPersonal(){
 }
 
 window.onload = function() {
-    var aiChatDisplay = localStorage.getItem('aiChatDisplay');
-    if (aiChatDisplay) {
-        aiChatContainer.style.display = aiChatDisplay;
-    }
-    
-    var navbarDisplay = localStorage.getItem('navbarDisplay');
-    if (navbarDisplay) {
-        navbar.style.display = navbarDisplay;
-    }
-    var todoDisplay = localStorage.getItem('todoDisplay');
-    if (todoDisplay) {
-        todoContainer.style.display = todoDisplay;
-    }
+    // Open the workspace on notes; task and chat panes open only when requested.
+    closeWorkspacePanels();
 };
 
 
@@ -159,21 +166,6 @@ function copyEmail() {
     // Alert the user
     alert("Phone No. copied to clipboard: " + email);
     }
-            //SCROLLING ANIMATION
-            $(document).ready(function() {
-      // Smooth scrolling when clicking on links
-      $('a[href^="#"]').on('click', function(event) {
-          var target = $($(this).attr('href'));
-
-          if (target.length) {
-              event.preventDefault();
-              $('html, body').animate({
-                  scrollTop: target.offset().top
-              }, 1000); // Adjust the duration as needed
-          }
-      });
-    });
-
     function exitQuiz() {
         var addingQuizBody = document.querySelector(".addingQuizBody");
         var Quiz = document.querySelector(".Quiz");

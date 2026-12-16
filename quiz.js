@@ -50,7 +50,7 @@ function addQuiz(title, subTitle, quiz, answer) {
 
     var quizTitle = document.createElement('h1');
     quizTitle.classList.add('quizTitle');
-    quizTitle.innerHTML = title;
+    quizTitle.textContent = title;
 
     var quizSubtitle = document.createElement('p');
     quizSubtitle.textContent = subTitle;
@@ -139,11 +139,11 @@ function saveQuiz() {
         quizHTML += `
             <li>
                 <div>
-                    <p>${questionNumber}. ${shuffledQuestions[i].value}</p>
-                    <p>a. ${shuffledChoices[0]}</p>
-                    <p>b. ${shuffledChoices[1]}</p>
-                    <p>c. ${shuffledChoices[2]}</p>
-                    <p>d. ${shuffledChoices[3]}</p>
+                    <p>${questionNumber}. ${escapeHTML(shuffledQuestions[i].value)}</p>
+                    <p>a. ${escapeHTML(shuffledChoices[0])}</p>
+                    <p>b. ${escapeHTML(shuffledChoices[1])}</p>
+                    <p>c. ${escapeHTML(shuffledChoices[2])}</p>
+                    <p>d. ${escapeHTML(shuffledChoices[3])}</p>
                 </div>
             </li>
         `;
@@ -175,8 +175,8 @@ function saveQuiz() {
         answerHTML += `
             <li>
                 <div>
-                    <p>${questionNumber}. ${shuffledQuestions[i].value}</p>
-                    <p>Correct Answer: ${correctLetter}. ${correctChoice}</p>
+                    <p>${questionNumber}. ${escapeHTML(shuffledQuestions[i].value)}</p>
+                    <p>Correct Answer: ${correctLetter}. ${escapeHTML(correctChoice)}</p>
                 </div>
             </li>
         `;
@@ -205,6 +205,12 @@ function saveQuiz() {
     
     // Clear the form fields
     clearForm();
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[char]));
 }
 
 

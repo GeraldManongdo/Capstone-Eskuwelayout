@@ -14,6 +14,11 @@ numberDate.innerHTML = addCurrentDate();
 var addTitleNotes = document.getElementById("addTitleNotes");
 var addContentNotes = document.getElementById("addContentNotes");
 
+function syncNotesEmptyState() {
+    const emptyState = document.getElementById('notesEmptyState');
+    if (emptyState) emptyState.hidden = document.querySelectorAll('.noteContainer').length > 0;
+}
+
 // Load notes from local storage on page load
 window.addEventListener('load', function () {
     loadNotes();
@@ -27,8 +32,8 @@ function loadNotes() {
 }
 
 function showNotes(title, content) {
-    var navbar = document.querySelector(".navbar");
-    navbar.style.display = "none";
+    closeWorkspacePanels();
+    closeWorkspaceSidebarOnMobile();
     addingNotesBody.style.display = "block";
     notesBodyContainer.style.display = "none";
     quizSection.style.display = "none";
@@ -110,6 +115,7 @@ function addNote(title, content, marked, markedflagClass) {
         addingnotes--;
         numberNotes.innerHTML = addingnotes;
         newListItem.parentNode.removeChild(newListItem);
+        syncNotesEmptyState();
         saveNotes(); // Save notes after deleting
     };
 
@@ -141,6 +147,7 @@ function addNote(title, content, marked, markedflagClass) {
     noteContainer.appendChild(markedButton);
     addingnotes++;
     numberNotes.innerHTML = addingnotes;
+    syncNotesEmptyState();
 
     //Side Navigation
     var newListItem = document.createElement("li");
@@ -153,6 +160,7 @@ function addNote(title, content, marked, markedflagClass) {
         newListItem.parentNode.removeChild(newListItem);
         addingnotes--;
         numberNotes.innerHTML = addingnotes;
+        syncNotesEmptyState();
     });
 
     titleNote.addEventListener("click", function () {
@@ -161,6 +169,7 @@ function addNote(title, content, marked, markedflagClass) {
         newListItem.parentNode.removeChild(newListItem);
         addingnotes--;
         numberNotes.innerHTML = addingnotes;
+        syncNotesEmptyState();
     });
 
     contentNote.addEventListener("click", function () {
@@ -169,6 +178,7 @@ function addNote(title, content, marked, markedflagClass) {
         newListItem.parentNode.removeChild(newListItem);
         addingnotes--;
         numberNotes.innerHTML = addingnotes;
+        syncNotesEmptyState();
     });
 
     

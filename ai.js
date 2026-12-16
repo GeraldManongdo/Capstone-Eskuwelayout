@@ -5,8 +5,8 @@ const chatInput = document.querySelector(".chat-input textarea");
 const sendChatBtn = document.querySelector(".chat-input span");
 
 let userMessage; // Variable to store user's message
-const API_KEY = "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 "; // Paste your API key here
-const inputInitHeight = chatInput.scrollHeight;
+const API_URL = "/api/chat"; // Configure this server-side proxy; never put provider keys in browser code.
+const inputInitHeight = chatInput ? chatInput.scrollHeight : 0;
 
 const createChatLi = (message, className) => {
     // Create a chat <li> element with passed message and className
@@ -19,7 +19,6 @@ const createChatLi = (message, className) => {
 }
 
 const generateResponse = (chatElement) => {
-    const API_URL = "https://api.openai.com/v1/chat/completions";
     const messageElement = chatElement.querySelector("p");
 
     // Define the properties and message for the API request
@@ -27,24 +26,26 @@ const generateResponse = (chatElement) => {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${API_KEY}`
         },
         body: JSON.stringify({
-            model: "gpt-3.5-turbo",
             messages: [{role: "user", content: userMessage}],
         })
     }
 
     // Send POST request to API, get response and set the reponse as paragraph text
-    fetch(API_URL, requestOptions).then(res => res.json()).then(data => {
-        messageElement.textContent = data.choices[0].message.content.trim();
+    fetch(API_URL, requestOptions).then(res => {
+        if (!res.ok) throw new Error("Chat service unavailable");
+        return res.json();
+    }).then(data => {
+        messageElement.textContent = data.reply || "The chat service returned no reply.";
     }).catch(() => {
         messageElement.classList.add("error");
-        messageElement.textContent = "Oops! Something went wrong. Please try again.";
+        messageElement.textContent = "AI chat is not configured yet. Connect a server-side /api/chat endpoint to enable replies.";
     }).finally(() => chatbox.scrollTo(0, chatbox.scrollHeight));
 }
 
 const handleChat = () => {
+    if (!chatInput || !chatbox) return;
     userMessage = chatInput.value.trim(); // Get user entered message and remove extra whitespace
     if(!userMessage) return;
 
@@ -65,13 +66,13 @@ const handleChat = () => {
     }, 600);
 }
 
-chatInput.addEventListener("input", () => {
+chatInput?.addEventListener("input", () => {
     // Adjust the height of the input textarea based on its content
     chatInput.style.height = `${inputInitHeight}px`;
     chatInput.style.height = `${chatInput.scrollHeight}px`;
 });
 
-chatInput.addEventListener("keydown", (e) => {
+chatInput?.addEventListener("keydown", (e) => {
     // If Enter key is pressed without Shift key and the window 
     // width is greater than 800px, handle the chat
     if(e.key === "Enter" && !e.shiftKey && window.innerWidth > 800) {
@@ -80,4 +81,4 @@ chatInput.addEventListener("keydown", (e) => {
     }
 });
 
-sendChatBtn.addEventListener("click", handleChat);
+sendChatBtn?.addEventListener("click", handleChat);

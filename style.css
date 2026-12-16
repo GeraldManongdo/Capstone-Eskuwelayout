@@ -47,7 +47,7 @@ body {
     display: flex;
     flex-wrap: wrap;
     transition: all 0.1s ease;
-    background-color: var();
+    background-color: var(--color-100);
 
 }
 [contenteditable] {
@@ -100,6 +100,7 @@ nav button{
     display: none;
     font-size: 30px;
 }
+.menu-toggle { all: unset; display: none; cursor: pointer; font-size: 1.75rem; padding: .25rem .5rem; }
 nav ul li a:hover{
     color: var(--color-500);
 }
@@ -308,18 +309,14 @@ footer ul{
     header .headerImage img{
         left: 0px;
     }
-    nav{
-        position: relative;
-    }
-    nav button{
-        display: block;
-    }
+    nav{ position: fixed; align-items: center; padding: .65rem 1rem; background: rgba(255,255,255,.96); }
+    nav button{ display: block; }
     nav ul{
-        padding-top: 20px;
-        display: none;
-        top: 0px;
-        color: var(--color-100);
+        position: absolute; top: 100%; right: 1rem; width: min(18rem, calc(100vw - 2rem));
+        padding: .75rem; display: none; flex-direction: column; gap: .25rem;
+        color: var(--color-600); background: var(--color-100); box-shadow: 0 12px 30px #0002;
     }
+    nav ul.show-links{ display: flex; }
     nav ul li{
         margin: 0 10px;
     }
@@ -364,4 +361,19 @@ footer ul{
         height: 250px;
     }
     
+}
+
+@media (max-width: 600px) {
+    header { min-height: auto; padding: 6.5rem 1.1rem 2rem; margin-top: 0; }
+    header .headerText, header .headerImage { width: 100%; min-width: 0; padding: 0; margin: 0; }
+    header h1 { font-size: clamp(2.25rem, 12vw, 3.5rem); line-height: 1; }
+    header .headerImage img { left: 0; }
+    section { margin: 2.5rem 1rem; }
+    section h1 { font-size: clamp(2rem, 9vw, 3rem); }
+    section .feature { gap: .75rem; }
+    section .feature .card { width: min(100%, 24rem) !important; }
+    section.About { box-sizing: border-box; padding: 0 1rem; }
+    .contactUs .row { margin: 0; }
+    .contactUs .contact-form { padding: 1rem 0; }
+    footer ul { width: auto; }
 }

@@ -11,11 +11,14 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <link rel="icon" href="image/5.png" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="home.css">
     <title>Eskuwelayout | Home</title>
 </head>
-<body>
+<body class="page-home">
     <nav id="navbar">
-        <span><img src="image/5.png" alt="" srcset="">skuwelayout</span>
+        <span><img src="image/5.png" alt="">Eskuwelayout</span>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleMenu()"><i class='bx bx-menu'></i></button>
         <ul class="navbar-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#Feature">Features</a> </li>
@@ -25,100 +28,90 @@
     </nav>
     <header>
         <div class="headerText" id="home">
-          <h2>WELCOME</h2>
-            <h1>LAGRONIANS!</h1>
-            <p>Are you ready to elevate your self-study journey to new heights? Introducing Eskulayout - the multifunctional note-taking app designed to revolutionize the way students learn and excel. With an array of powerful features tailored specifically for students, Eskulayout is your one-stop solution for efficient studying and academic success.</p>
+          <p class="heroEyebrow"><span></span> YOUR STUDY SPACE, REIMAGINED</p>
+            <h1>Study smarter,<br><em>one day at a time.</em></h1>
+            <p>Keep your notes, tasks, quizzes, and plans together in one calm, easy-to-use space. Eskuwelayout helps you focus on what matters and make steady progress.</p>
             <button type="button" onclick="window.location.href='note.html'">Try Now</button>
+            <span class="heroNote">Free to explore <b>·</b> Made for students</span>
         </div>
-        <div class="headerImage"><img src="image/Eskulayout.png" alt=""></div>
+        <div class="headerImage"><div class="heroImageGlow"></div><img src="image/Eskulayout.png" alt="Eskuwelayout study dashboard shown on a laptop and phone"><div class="heroFloatingCard"><span class="heroCheck"><i class='bx bx-check'></i></span><span><b>One space for study</b><small>Notes · Tasks · Quizzes</small></span></div></div>
     </header>
 
     <section id="Feature">
-        <h1>Feature</h1>
+        <p class="sectionEyebrow">BUILT AROUND YOUR ROUTINE</p>
+        <h1>Everything you need to study well</h1>
+        <p class="sectionLead">A few thoughtful tools to make your everyday study routine feel more organized.</p>
         <div class="feature">
-            <div class="card" style="width: 19rem;">
+            <div class="card">
                 <div class="card-body">
-                    <h5 class="card-title"><i class='bx bx-note' ></i>Note Taking</h5>
-                     <p class="card-text">With Eskulayout, jot down your notes seamlessly and easily share them with others by downloading them instantly.</p>
+                    <h5 class="card-title"><i class='bx bx-note'></i>Notes that stay organized</h5>
+                     <p class="card-text">Capture class notes and ideas, keep them in one place, and download a copy when you need to share.</p>
                 </div>
             </div>
-            <div class="card" style="width: 19rem;">
+            <div class="card">
                 <div class="card-body">
-                    <h5 class="card-title"><i class='bx bx-brain'></i>AI Bot</h5>
-                     <p class="card-text">Engage with our AI chatbot for instant answers and guidance tailored to your study needs, available whenever you need a study buddy.</p>
+                    <h5 class="card-title"><i class='bx bx-brain'></i>A study companion</h5>
+                     <p class="card-text">Get a little extra guidance when a topic feels difficult and keep your learning moving forward.</p>
                 </div>
             </div>
-            <div class="card" style="width: 19rem;">
+            <div class="card">
                 <div class="card-body">
-                    <h5 class="card-title"><i class='bx bx-edit-alt' ></i>Task Management</h5>
-                     <p class="card-text">Stay on track with Eskulayout's intuitive task management tools, ensuring you're always aware of what needs to be done and when.</p>
+                    <h5 class="card-title"><i class='bx bx-edit-alt'></i>Tasks with a clear next step</h5>
+                     <p class="card-text">Break schoolwork into manageable tasks, set priorities, and see what needs your attention next.</p>
                 </div>
             </div>
-            <div class="card" style="width: 19rem;">
+            <div class="card">
                 <div class="card-body">
-                    <h5 class="card-title"><i class='bx bx-calendar-alt'></i>Event Management</h5>
-                     <p class="card-text"> Effortlessly manage your daily schedule with Eskulayout, keeping you informed and organized for all your upcoming events and deadlines.</p>
+                    <h5 class="card-title"><i class='bx bx-calendar-alt'></i>Your study schedule</h5>
+                     <p class="card-text">Keep deadlines and upcoming study plans visible so fewer important dates slip by.</p>
                 </div>
             </div>
         </div>
     </section>
     <section class="About" id="About">
-      <h1>About Us</h1>
-      <p>We're a bunch of Grade 12 ICT students from Lagro High School, and we're all about using tech to help students who do a lot of self-study. Studying alone can be tricky, so we decided to build this website to lend a hand. Our goal is to make studying easier and more fun for everyone. Whether it's taking notes, getting help from our AI buddy, or keeping track of tasks, we've got your back. Join us on our mission to make self-studying a breeze!</p>
-      <p>At the heart of our project is a simple idea: to make learning on your own as easy as possible. We've put together a range of tools and features to support students through their self-study journeys. From user-friendly note-taking to personalized AI assistance, our website is designed to make studying more manageable and rewarding. With our platform, we hope to inspire a new wave of confident, independent learners ready to take on any academic challenge.</p>
+      <p class="sectionEyebrow">OUR STORY</p>
+      <h1>Made by students, for students.</h1>
+      <p>We are Grade 12 ICT students from Lagro High School. We built Eskuwelayout around a familiar challenge: studying on your own can be hard when notes, deadlines, and plans are scattered everywhere.</p>
+      <p>Our project brings those everyday study tools together in one simple workspace. We hope it helps students feel more prepared, stay focused, and build confidence in their own learning.</p>
+      <div class="aboutPills"><span><i class='bx bx-book-open'></i> Student-led project</span><span><i class='bx bx-leaf'></i> Made for self-study</span><span><i class='bx bx-school'></i> Lagro High School</span></div>
   </section>
   <section class="devs">
-    <h1>Developers</h1>
-      <div class="cardsContainer" >
-        <div class="cardScroll">
-            <div class="cardImage"  onclick="window.open('https://www.facebook.com/ruseel.valenzuela', '_blank')">
-              <div class="image"><img src="image/paul.jpg" alt=""></div>
-              <h5 class="name"><span>VALENZUELA, PAUL RUSSEL L.</span>
-                  <p class="position"> Project Manger</p>
-              </h5>
-          </div>
-          <div class="cardImage" onclick="window.open('https://www.facebook.com/jenart.colewan', '_blank')">
-              <div class="image"><img src="image/jenart.jpg" alt=""></div>
-              <h5 class="name"><span>COLEWAN, JENART B</span>
-                  <p class="position">Data Analyst</p>
-              </h5>
-          </div>
-          <div class="cardImage" onclick="window.open('https://www.facebook.com/confractus912', '_blank')">
-              <div class="image"><img src="image/gerald.jpg" alt=""></div>
-              <h5 class="name"><span>MANONGDO, GERALD P.</span>
-                  <p class="position"> Full-stack Developer</p>
-              </h5>
-          </div>
-          <div class="cardImage" onclick="window.open('https://www.facebook.com/profile.php?id=100085210471283', '_blank')">
-              <div class="image"><img src="image/kevs.jpg" alt=""></div>
-              <h5 class="name"><span>CABUJAT, KEVIN ANDRO L.</span>
-                  <p class="position"> Quality Assurance</p>
-              </h5>
-          </div>
-          <div class="cardImage" onclick="window.open('https://www.facebook.com/justin.terdy', '_blank')">
-              <div class="image"><img src="image/terds.jpg" alt=""></div>
-              <h5 class="name"><span>LOPEZ, JUSTIN TERDY G</span>
-                  <p class="position"> UI/UX Designer</p>
-              </h5>
-          </div>
-          <div class="cardImage" onclick="window.open('https://www.facebook.com/ginac.balajoro', '_blank')">
-              <div class="image"><img src="image/gina.jpg" alt=""></div>
-              <h5 class="name"><span>BAJARO, GINA C.</span>
-                  <p class="position"> Adviser</p>
-              </h5>
-          </div>
-          <div class="cardImage" onclick="window.open('https://www.facebook.com/zabala.chard', '_blank')">
-              <div class="image"><img src="image/zababs.jpg" alt=""></div>
-              <h5 class="name"><span>ZABALA, RICHARD</span>
-                  <p class="position"> Adviser</p>
-              </h5>
-          </div>
+    <p class="sectionEyebrow">THE PEOPLE BEHIND THE PROJECT</p>
+    <h1>Meet the team</h1>
+    <p class="teamIntro">Meet the people who planned, researched, designed, built, and guided Eskuwelayout.</p>
+    <div class="teamCarousel" id="teamCarousel" aria-label="Eskuwelayout team carousel">
+      <button class="teamArrow teamPrevious" type="button" data-team-step="-1" aria-label="Previous team member"><i class='bx bx-chevron-left'></i></button>
+      <div class="teamStage" aria-label="Choose a team portrait">
+        <button class="teamPortrait is-selected" type="button" data-member="0" aria-label="Select Paul Russel L. Valenzuela" aria-pressed="true"><img src="image/paul.jpg" alt="Paul Russel L. Valenzuela"></button>
+        <button class="teamPortrait" type="button" data-member="1" aria-label="Select Jenart B. Colewan" aria-pressed="false" tabindex="-1"><img src="image/jenart.jpg" alt="Jenart B. Colewan"></button>
+        <button class="teamPortrait" type="button" data-member="2" aria-label="Select Gerald P. Manongdo" aria-pressed="false" tabindex="-1"><img src="image/gerald.jpg" alt="Gerald P. Manongdo"></button>
+        <button class="teamPortrait" type="button" data-member="3" aria-label="Select Kevin Andro L. Cabujat" aria-pressed="false" tabindex="-1"><img src="image/kevs.jpg" alt="Kevin Andro L. Cabujat"></button>
+        <button class="teamPortrait" type="button" data-member="4" aria-label="Select Justin Terdy G. Lopez" aria-pressed="false" tabindex="-1"><img src="image/terds.jpg" alt="Justin Terdy G. Lopez"></button>
+        <button class="teamPortrait" type="button" data-member="5" aria-label="Select Gina C. Balajoro" aria-pressed="false" tabindex="-1"><img src="image/gina.jpg" alt="Gina C. Balajoro"></button>
+        <button class="teamPortrait" type="button" data-member="6" aria-label="Select Richard Zabala" aria-pressed="false" tabindex="-1"><img src="image/zababs.jpg" alt="Richard Zabala"></button>
+      </div>
+      <button class="teamArrow teamNext" type="button" data-team-step="1" aria-label="Next team member"><i class='bx bx-chevron-right'></i></button>
+      <div class="teamDetails" aria-live="polite">
+        <p class="teamRoleLabel">PROJECT MANAGER</p>
+        <h2 class="teamMemberName">Paul Russel L. Valenzuela</h2>
+        <p class="teamMemberBio">Coordinates the project and helps the team move toward its shared goals.</p>
+        <a class="teamProfileLink" href="https://www.facebook.com/ruseel.valenzuela" target="_blank" rel="noopener noreferrer">View profile <i class='bx bx-up-right-arrow-alt'></i></a>
+        <div class="teamDots" aria-label="Choose a team member">
+          <button class="is-selected" type="button" data-member="0" aria-label="Show Paul Russel L. Valenzuela" aria-current="true"></button>
+          <button type="button" data-member="1" aria-label="Show Jenart B. Colewan"></button>
+          <button type="button" data-member="2" aria-label="Show Gerald P. Manongdo"></button>
+          <button type="button" data-member="3" aria-label="Show Kevin Andro L. Cabujat"></button>
+          <button type="button" data-member="4" aria-label="Show Justin Terdy G. Lopez"></button>
+          <button type="button" data-member="5" aria-label="Show Gina C. Balajoro"></button>
+          <button type="button" data-member="6" aria-label="Show Richard Zabala"></button>
         </div>
       </div>
+    </div>
   </section>
 
-    <section>
-        <h1>FAQ</h1>
+    <section class="faqSection">
+        <p class="sectionEyebrow">GOT QUESTIONS?</p>
+        <h1>Frequently asked questions</h1>
               <div class="card FAQ" style="">
                 <div class="accordion" id="accordionExample">
                     <div class="accordion-item">
@@ -152,48 +145,52 @@
                       </h2>
                       <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                         <div class="accordion-body">
-                            Our AI chatbot provides instant assistance for all your study-related questions. Simply type in your query, and the chatbot will provide helpful answers, explanations, and personalized study tips. It's like having a knowledgeable study buddy available 24/7.
+                            The AI chat interface is designed for study questions and explanations. Replies are available when the chat service is configured for the app.
                         </div>
                       </div>
                     </div>
                     <div class="accordion-item">
                         <h2 class="accordion-header">
-                          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseThree">
+                          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
                             How does Eskulayout help with task management?
                           </button>
                         </h2>
                         <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                           <div class="accordion-body">
-                            Eskulayout's task management tools help you stay organized and focused on your academic responsibilities. You can create, prioritize, and track tasks, ensuring that you never miss a deadline or forget an important study session again.
+                            Add tasks, set a priority, and optionally attach a deadline. Mark completed work to keep your list focused on what is next.
                           </div>
                         </div>
                       </div>
                       <div class="accordion-item">
                         <h2 class="accordion-header">
-                          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseThree">
+                          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
                             Can Eskulayout help me keep track of my schedule?
                           </button>
                         </h2>
                         <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                           <div class="accordion-body">
-                            Yes, Eskulayout's event management feature allows you to stay on top of your schedule by providing a daily overview of your upcoming events and deadlines. From classes to study sessions to extracurricular activities, you'll always know what's on your agenda.
+                            Yes. Add a deadline to a task to see it on your calendar alongside your other upcoming study plans.
                           </div>
                         </div>
                       </div>
                   </div>
               </div>
-            </div>
     </section>
-    <section>
+    <section class="contactSection">
+      <div class="contactIntro">
+        <p class="sectionEyebrow">SAY HELLO</p>
+        <h1>We'd love to hear from you.</h1>
+        <p>Have a question or an idea that could make studying easier? Send a note to our team.</p>
+      </div>
       <div class="container contactUs">
         <div class="row ">
           <div class="col-md-6">
-            <img src="image/Eskulayout (2).png" alt=""  >
+            <img src="image/Eskulayout (2).png" alt="Eskuwelayout student study workspace illustration">
           </div>
           
           <div class="col-md-6">
             <div class="contact-form">
-              <h2 class="text-left">Contact Us</h2>
+              <h2 class="text-left">Send us a message</h2>
               <form action="https://formspree.io/f/xkndkdeo" method="POST">
                 <div class="mb-3">
                   <label for="email" class="form-label">Your email:</label>
@@ -213,10 +210,17 @@
     </section>
     
         
+    <section class="finalCta">
+      <p class="sectionEyebrow">YOUR NEXT STUDY SESSION STARTS HERE</p>
+      <h1>Make room for focused learning.</h1>
+      <p>Bring your notes and next steps together in one simple workspace.</p>
+      <a href="note.html">Open Eskuwelayout <i class='bx bx-right-arrow-alt'></i></a>
+    </section>
+
     <footer>
-        <span>©Eskulayout2024</span>
+        <span>© 2026 Eskuwelayout <small>Built for students at Lagro High School.</small></span>
         <ul>
-            <li><a href=""><i class='bx bxl-facebook-circle' ></i></a></li>
+            <li><a href="https://www.facebook.com/groups/834964029873999" target="_blank" rel="noopener noreferrer" aria-label="Eskuwelayout on Facebook"><i class='bx bxl-facebook-circle'></i></a></li>
         </ul>
     </footer>
 
@@ -235,22 +239,85 @@
         });
         function toggleMenu() {
             var navbarLinks = document.querySelector('.navbar-links');
-            navbarLinks.classList.toggle('show-links');
+            var expanded = navbarLinks.classList.toggle('show-links');
+            document.querySelector('.menu-toggle').setAttribute('aria-expanded', String(expanded));
         }
-        //SCROLLING ANIMATION
-        $(document).ready(function() {
-          // Smooth scrolling when clicking on links
-          $('a[href^="#"]').on('click', function(event) {
-              var target = $($(this).attr('href'));
-
-              if (target.length) {
-                  event.preventDefault();
-                  $('html, body').animate({
-                      scrollTop: target.offset().top
-                  }, 1000); // Adjust the duration as needed
-              }
+        document.querySelectorAll('.navbar-links a[href^="#"]').forEach(function(link) {
+          link.addEventListener('click', function() {
+            document.querySelector('.navbar-links').classList.remove('show-links');
+            document.querySelector('.menu-toggle').setAttribute('aria-expanded', 'false');
           });
         });
+
+        (function initTeamCarousel() {
+          const carousel = document.getElementById('teamCarousel');
+          if (!carousel) return;
+          const portraits = Array.from(carousel.querySelectorAll('.teamPortrait'));
+          const dots = Array.from(carousel.querySelectorAll('.teamDots button'));
+          const name = carousel.querySelector('.teamMemberName');
+          const role = carousel.querySelector('.teamRoleLabel');
+          const bio = carousel.querySelector('.teamMemberBio');
+          const profile = carousel.querySelector('.teamProfileLink');
+          const members = [
+            { name: 'Paul Russel L. Valenzuela', role: 'Project Manager', bio: 'Coordinates the project and helps the team move toward its shared goals.', profile: 'https://www.facebook.com/ruseel.valenzuela' },
+            { name: 'Jenart B. Colewan', role: 'Data Analyst', bio: 'Organizes research and turns student needs into useful project insights.', profile: 'https://www.facebook.com/jenart.colewan' },
+            { name: 'Gerald P. Manongdo', role: 'Full-stack Developer', bio: 'Builds the features that bring the Eskuwelayout study workspace together.', profile: 'https://www.facebook.com/confractus912' },
+            { name: 'Kevin Andro L. Cabujat', role: 'Quality Assurance', bio: 'Reviews the experience and helps the team catch issues in key flows.', profile: 'https://www.facebook.com/profile.php?id=100085210471283' },
+            { name: 'Justin Terdy G. Lopez', role: 'UI/UX Designer', bio: 'Shapes the interface so the tools feel clear and comfortable to use.', profile: 'https://www.facebook.com/justin.terdy' },
+            { name: 'Gina C. Balajoro', role: 'Adviser', bio: 'Supports the team with guidance and feedback throughout the project.', profile: 'https://www.facebook.com/ginac.balajoro' },
+            { name: 'Richard Zabala', role: 'Adviser', bio: 'Offers project guidance and helps the team stay focused on its goals.', profile: 'https://www.facebook.com/zabala.chard' }
+          ];
+          let selected = 0;
+
+          function selectMember(index) {
+            selected = (index + members.length) % members.length;
+            const previous = (selected - 1 + members.length) % members.length;
+            const next = (selected + 1) % members.length;
+            portraits.forEach((portrait, i) => {
+              const isSelected = i === selected;
+              portrait.classList.toggle('is-selected', isSelected);
+              portrait.classList.toggle('is-previous', i === previous);
+              portrait.classList.toggle('is-next', i === next);
+              portrait.classList.toggle('is-hidden', i !== selected && i !== previous && i !== next);
+              portrait.setAttribute('aria-pressed', String(isSelected));
+              portrait.setAttribute('aria-hidden', String(i !== selected && i !== previous && i !== next));
+              portrait.tabIndex = i === selected || i === previous || i === next ? 0 : -1;
+            });
+            dots.forEach((dot, i) => {
+              dot.classList.toggle('is-selected', i === selected);
+              if (i === selected) dot.setAttribute('aria-current', 'true');
+              else dot.removeAttribute('aria-current');
+            });
+            name.textContent = members[selected].name;
+            role.textContent = members[selected].role;
+            bio.textContent = members[selected].bio;
+            profile.href = members[selected].profile;
+            profile.setAttribute('aria-label', 'View ' + members[selected].name + "'s profile");
+          }
+
+          carousel.querySelectorAll('[data-team-step]').forEach(button => {
+            button.addEventListener('click', () => selectMember(selected + Number(button.dataset.teamStep)));
+          });
+          portraits.forEach(portrait => portrait.addEventListener('click', () => selectMember(Number(portrait.dataset.member))));
+          dots.forEach(dot => dot.addEventListener('click', () => selectMember(Number(dot.dataset.member))));
+          carousel.addEventListener('keydown', event => {
+            if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+              event.preventDefault();
+              selectMember(selected + (event.key === 'ArrowRight' ? 1 : -1));
+            }
+          });
+
+          const stage = carousel.querySelector('.teamStage');
+          let touchStartX = null;
+          stage.addEventListener('pointerdown', event => { touchStartX = event.clientX; });
+          stage.addEventListener('pointerup', event => {
+            if (touchStartX === null) return;
+            const distance = event.clientX - touchStartX;
+            if (Math.abs(distance) > 45) selectMember(selected + (distance < 0 ? 1 : -1));
+            touchStartX = null;
+          });
+          selectMember(selected);
+        })();
 
 
     </script>

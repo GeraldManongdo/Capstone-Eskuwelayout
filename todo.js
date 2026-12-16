@@ -1,6 +1,7 @@
 
 let tasks = [];
 let addingTasks = 0; // Initialize addingTasks variable
+const numberTodo = document.getElementById('numberTodo');
 
 function toggleTask(index) {
     tasks[index].completed = !tasks[index].completed;
@@ -13,7 +14,8 @@ function renderTasks(filteredTasks = tasks) {
     let taskList = document.getElementById("todoList");
     taskList.innerHTML = "";
 
-    filteredTasks.forEach((task, index) => {
+    filteredTasks.forEach((task) => {
+        const index = tasks.indexOf(task);
         const li = document.createElement('li');
         li.className = task.category;
         const taskText = document.createElement('span');
@@ -25,7 +27,7 @@ function renderTasks(filteredTasks = tasks) {
         // Check if task has a deadline (event date)
         if (task.deadline) {
             // Display event name and deadline
-            text += `<span class="deadline"> Deadline: ${new Date(task.deadline).toLocaleString()}</span>`;
+            text += ` — Deadline: ${new Date(task.deadline).toLocaleString()}`;
                // Check if event date exists and add event
                
             const now = new Date();
@@ -36,7 +38,6 @@ function renderTasks(filteredTasks = tasks) {
                 // If deadline is today, check if it's within 5 minutes
                 if (timeDifference < 300000) { // 5 minutes in milliseconds
                     const minutesRemaining = Math.ceil(timeDifference / 60000); 
-                    notif(minutesRemaining + " minutes");
                     li.style.backgroundColor = "red";
                     li.style.color = "white";
                     taskList.appendChild(li);
@@ -46,7 +47,6 @@ function renderTasks(filteredTasks = tasks) {
                 // If deadline is within 5 days, notify
                 const daysFromNow = Math.ceil(Math.abs((now.getTime() - taskDeadline.getTime()) / (24 * 60 * 60 * 1000)));
                 if (daysFromNow < 5) {
-                    notif(daysFromNow + " days from now");
                     li.style.backgroundColor = "yellow";
                     li.style.color = "black";
                     taskList.insertBefore(li, taskList.firstChild);
@@ -55,7 +55,7 @@ function renderTasks(filteredTasks = tasks) {
         }
             
         // Set task text
-        taskText.innerHTML = text;
+        taskText.textContent = text;
 
         // Toggle task completion on click
         taskText.addEventListener('click', function() { 
@@ -84,11 +84,13 @@ function renderTasks(filteredTasks = tasks) {
                     // Check again if task is still completed and crossed out before deleting
                     if (task.completed && taskText.classList.contains('crossed')) {
                         
-                        localStorage.setItem('addingTasks', addingTasks);
-                        tasks.splice(index, 1);
+                        const currentIndex = tasks.indexOf(task);
+                        if (currentIndex < 0) return;
+                        tasks.splice(currentIndex, 1);
+                        addingTasks = tasks.length;
                         renderTasks();
                         updateProgressCircle();
-                        saveTasksToLocalStorage();addingTasks--;
+                        saveTasksToLocalStorage();
                         numberTodo.innerHTML = addingTasks;
 
                     }
@@ -128,11 +130,8 @@ document.addEventListener('DOMContentLoaded', function() {
         updateProgressCircle();
     }
 
-    const storedAddingTasks = localStorage.getItem('addingTasks');
-    if (storedAddingTasks) {
-        addingTasks = parseInt(storedAddingTasks); // Parse integer value
-        numberTodo.innerHTML = addingTasks; // Update numberTodo
-    }
+    addingTasks = tasks.length;
+    numberTodo.textContent = addingTasks;
 
     const todoForm = document.getElementById('todoForm');
     const taskInput = document.getElementById('taskInput');
@@ -154,10 +153,6 @@ document.addEventListener('DOMContentLoaded', function() {
         const task = taskInput.value.trim();
         const deadline = deadlineInput.value.trim();
 
-        if (deadline !== "") {
-            addEvent(deadline, task); // Corrected line
-        }
-
         const taskObject = {
             text: task,
             completed: false,
@@ -166,13 +161,14 @@ document.addEventListener('DOMContentLoaded', function() {
         };
 
         tasks.push(taskObject);
+        if (deadline) addEvent(deadline, task);
         renderTasks();
         updateProgressCircle();
         saveTasksToLocalStorage();
 
         taskInput.value = '';
         deadlineInput.value = '';
-        addingTasks++;
+        addingTasks = tasks.length;
         numberTodo.innerHTML = addingTasks;
         localStorage.setItem('addingTasks', addingTasks);
     });
@@ -196,9 +192,20 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function deleteTask(index, date = null) {
-    addingTasks--;
+    const task = tasks[index];
+    if (task && task.deadline) {
+        const key = dateKey(new Date(task.deadline));
+        if (events[key]) {
+            events[key] = events[key].filter(name => name !== task.text);
+            if (!events[key].length) delete events[key];
+            saveEventsToLocalStorage();
+            displayEvents(key);
+            updateCalendar();
+        }
+    }
     localStorage.setItem('addingTasks', addingTasks);
     tasks.splice(index, 1);
+    addingTasks = tasks.length;
     renderTasks();
     updateProgressCircle();
     saveTasksToLocalStorage();
@@ -225,7 +232,7 @@ function deleteEvent(date, eventName, dateToDelete) {
     }
 
     // Find the task corresponding to the eventName and date, then delete it
-    const taskToDelete = tasks.find(task => task.text === eventName && task.deadline === dateToDelete);
+    const taskToDelete = tasks.find(task => task.text === eventName && task.deadline && dateKey(new Date(task.deadline)) === date);
     if (taskToDelete) {
         const taskIndex = tasks.indexOf(taskToDelete);
         if (taskIndex !== -1) {
@@ -239,50 +246,6 @@ function deleteEvent(date, eventName, dateToDelete) {
         dayElement.classList.remove('event');
     }
 }
-setInterval(function notif( timeLimit){
-    
-    Notification.requestPermission().then(perm => {
-        if (perm === "granted") {
-          // Create a new notification
-          const notification = new Notification("ESKULAYOUT", {
-            body: "You need to pass your taks in " + timeLimit,
-            // icon: "Logo_Centered.png",
-          });
-
-          notification.onclick = function(event) {
-            event.preventDefault(); 
-            alert("Notification clicked!");
-          };
-          notification.addEventListener("error", e => {
-            alert("Error creating notification");
-          });
-        }
-      });
-}, 3600000);
-
-function notif( timeLimit){
-    
-    Notification.requestPermission().then(perm => {
-        if (perm === "granted") {
-          // Create a new notification
-          const notification = new Notification("ESKUWELAYOUT", {
-            body: "You need to pass your taks in " + timeLimit,
-            // icon: "Logo_Centered.png",
-          });
-
-          notification.onclick = function(event) {
-            event.preventDefault(); 
-            alert("Notification clicked!");
-          };
-          notification.addEventListener("error", e => {
-            alert("Error creating notification");
-          });
-        }
-      });
-}
-
-
-
 //Calendar
 // Initialize events from localStorage
 let events = JSON.parse(localStorage.getItem('events')) || {};
@@ -290,6 +253,9 @@ let events = JSON.parse(localStorage.getItem('events')) || {};
 // Function to save events to localStorage
 function saveEventsToLocalStorage() {
     localStorage.setItem('events', JSON.stringify(events));
+}
+function dateKey(date) {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 let currentYear, currentMonth;
 
@@ -322,7 +288,7 @@ function createCalendar(year, month) {
         dayElement.classList.add('day');
         dayElement.textContent = i;
         const date = new Date(year, month, i);
-        dayElement.setAttribute('data-date', date.toISOString().split('T')[0]); // Format date consistently
+        dayElement.setAttribute('data-date', dateKey(date));
         
         // Add style for today's date
         if (date.toDateString() === new Date().toDateString()) {
@@ -330,13 +296,13 @@ function createCalendar(year, month) {
         }
         
         // Add style for dates with events
-        const eventDate = date.toISOString().split('T')[0];
+        const eventDate = dateKey(date);
         if (events[eventDate] && events[eventDate].length > 0) {
             dayElement.classList.add('event');
         }
         
         dayElement.onclick = function() {
-            displayEvents(date.toISOString().split('T')[0]);
+            displayEvents(dateKey(date));
         };
         calendar.appendChild(dayElement);
     }
@@ -352,10 +318,7 @@ function getDayName(dayIndex) {
 // Function to add event
 function addEvent(eventDate, eventName) {
     if (eventDate && eventName) {
-        const eventDateTime = new Date(eventDate);
-        const timeZoneOffsetInMinutes = eventDateTime.getTimezoneOffset();
-        eventDateTime.setMinutes(eventDateTime.getMinutes() + timeZoneOffsetInMinutes); // Adjust to local time zone
-        const formattedDate = eventDateTime.toISOString().split('T')[0];
+        const formattedDate = dateKey(new Date(eventDate));
 
         if (!events[formattedDate]) {
             events[formattedDate] = [];

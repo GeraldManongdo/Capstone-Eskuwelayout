@@ -8,24 +8,28 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Noto+Sans:wdth,wght@62.5..100,100..900&display=swap" rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="stylesheet" href="note.css">
+    <link rel="stylesheet" href="design.css">
     <title>Eskuwelayout | Note</title>
 </head>
-<body>
+<body class="page-workspace">
     <nav class="navbar">
         <div class="navigationHeaderContainer">
             <div class="header">
-                <span><a href="index.html"><img src="image/5.png" alt="" srcset="">skuwelayout</a></span>
-                <i class='bx bx-chevrons-left' onclick="exitNavigationHeaderContainer()"></i>
+                <span><a href="index.html"><img src="image/5.png" alt=""><span class="brandWord">Eskuwelayout</span></a></span>
+                <button class="sidebarCollapse" type="button" onclick="exitNavigationHeaderContainer()" aria-label="Collapse sidebar"><i class="bx bx-chevrons-left desktopCollapseIcon"></i><i class="bx bx-x mobileCloseIcon"></i></button>
             </div>
+            <p class="navSectionTitle">STUDY TOOLS</p>
             <div class="navigationHeader">
-                    <button onclick="showqQuizContainer()"><i class='bx bxs-file-plus'></i> Quizes</button>
-                    <button onclick="showNotesContainer()"><i class='bx bxs-home'></i> Notes</button>
-                    <button onclick="showNotes('','')"><i class='bx bxs-plus-circle'></i> Create Notes</button>
-                    <button onclick="showCalendarContainer()"><i class='bx bx-calendar'></i>Calendar</button>
+                    <button onclick="showNotesContainer()"><i class='bx bx-note'></i><span>Notes</span></button>
+                    <button class="createNoteNav" onclick="showNotes('','')"><i class='bx bx-plus'></i><span>New note</span></button>
+                    <button onclick="showTodoContainer()"><i class='bx bx-check-square'></i><span>Tasks</span></button>
+                    <button onclick="showqQuizContainer()"><i class='bx bx-brain'></i><span>Quizzes</span></button>
+                    <button onclick="showCalendarContainer()"><i class='bx bx-calendar'></i><span>Calendar</span></button>
             </div>
         </div>
         <div class="navigationBodyContainer">
             <div class="navigationsNotesContainer">
+                <p class="navSectionTitle">YOUR NOTES</p>
                 <ul id="navigationsNotesContainer">                    
                 </ul>
             </div>
@@ -37,14 +41,20 @@
             </div>
         </div>
     </nav>
+    <div class="sidebarBackdrop" onclick="exitNavigationHeaderContainer()" aria-hidden="true"></div>
     <section class="mainbody">
         <div class="notesBodyContainer">
             <div class="bodyNavigation">
                 <span class="leftSideNavigation" onclick="showNavigationHeaderContainer()"><i class='bx bx-menu'></i></span>
                 <div class="rigthSideNavigation">
-                    <span onclick="showTodoContainer()"><i class='bx bxs-edit'></i></span>
+                    <button class="workspaceAction" type="button" onclick="showTodoContainer()"><i class='bx bx-check-square'></i>Tasks</button>
                     <!-- <span onclick="showAiChatNavigation()"><i class='bx bx-brain'></i></span> -->
                 </div>
+            </div>
+            <div class="workspaceIntro">
+                <p class="workspaceEyebrow">YOUR STUDY DASHBOARD</p>
+                <h1>Your study space</h1>
+                <p>Keep your notes, tasks, and study plans together. Start with one small step.</p>
             </div>
             <div class="bodyStatistic">
                 <div class="numberNotesContainer">
@@ -60,7 +70,21 @@
                     <span class="content" id="numberDate"></span>
                 </div>
             </div>
-            <div class="titleContainer">Notes</div>
+            <div class="notesSectionHeading">
+                <div><h2>Recent notes</h2><p>Your ideas and class notes, all in one place.</p></div>
+                <button class="newNoteButton" type="button" onclick="showNotes('','')"><i class='bx bx-plus'></i> New note</button>
+            </div>
+            <div class="notesEmptyState" id="notesEmptyState">
+                <div class="emptyStateIcon"><i class='bx bx-notepad'></i></div>
+                <h2>Start with a note</h2>
+                <p>Save class notes, organize ideas, and keep useful details close while you study.</p>
+                <div class="emptyStateActions">
+                    <button type="button" class="primaryAction" onclick="showNotes('','')"><i class='bx bx-plus'></i> Create a note</button>
+                    <button type="button" onclick="showTodoContainer()"><i class='bx bx-check-square'></i> Add a task</button>
+                    <button type="button" onclick="showqQuizContainer()"><i class='bx bx-brain'></i> Make a quiz</button>
+                    <button type="button" onclick="showCalendarContainer()"><i class='bx bx-calendar'></i> Plan your week</button>
+                </div>
+            </div>
             <div class="mainNotesContainer" id="mainNotesContainer">
                 
             </div>
@@ -156,7 +180,7 @@
     <!--Add Quiz Container-->
     <aside class="addingQuizContainer">
         <div class="todoNavigation">
-            <i class='bx bx-chevrons-right' onclick="exitAddQuiz()()"></i>
+            <i class='bx bx-chevrons-right' onclick="exitAddQuiz()"></i>
             <span class="todoLits">Create Quiz</span>
             <i></i>
         </div>
@@ -188,7 +212,7 @@
                 </div>
             </div>
             <div class="addQuizButton">
-                <button onclick="addNewQuestion()">Add New Question</button>
+                <button type="button" onclick="addNewQuestion()">Add New Question</button>
                 <button type="button" class="save">Save Quiz</button>
             </div>
         </form>
@@ -197,10 +221,11 @@
     <!--Task Container-->
     <aside class="todoContainer">
         <div class="todoNavigation">
-            <i class='bx bx-chevrons-right' onclick="exitTodoContainer()"></i>
-            <span class="todoLits">Task</span>
-            <i></i>
+            <button class="asideClose" type="button" onclick="exitTodoContainer()" aria-label="Close tasks"><i class='bx bx-x'></i></button>
+            <div><span class="todoLits">Tasks</span><small>My study list</small></div>
+            <span class="todoHeaderIcon"><i class='bx bx-check-square'></i></span>
         </div>
+        <div class="todoPanelIntro"><p>Keep the next steps clear and manageable.</p></div>
         <div class="topNavigation">
             <div class="rateListContainer">
                 <button id="manageButton">Manage</button>
@@ -390,7 +415,6 @@
     <script src="notes.js"></script>
     <script src="todo.js"></script>
     <script src="quiz.js"></script>
-    <script src="index.js"></script>
     <!-- <script>
         function clearLocalStorage() {
             localStorage.clear();
@@ -399,4 +423,4 @@
     </script> -->
     
 </body>
-</html
+</html>

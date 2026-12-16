@@ -11,7 +11,6 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="style.css">
     <title>Eskulayout | Home</title>
-</head>
 <style>
     section{
         display: flex;
@@ -71,15 +70,17 @@ button {
     }
 }
 </style>
-<body>
+<link rel="stylesheet" href="design.css">
+ </head>
+<body class="page-auth">
     <nav>
-        <span>Eskulayout</span>
-        <button onclick="toggleMenu()"><i class='bx bx-menu' ></i></button>
+        <span><a href="index.html">Eskulayout</a></span>
+        <button type="button" aria-label="Toggle navigation" onclick="toggleMenu()"><i class='bx bx-menu' ></i></button>
         <ul class="navbar-links">
-            <li>Home</li>
-            <li>Features</li>
-            <li>About Us</li>
-            <li>Sign Up</li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#Feature">Features</a></li>
+            <li><a href="index.html#About">About Us</a></li>
+            <li><a href="#signup">Sign Up</a></li>
         </ul>
     </nav>
 
@@ -89,30 +90,30 @@ button {
             <form action="">
                 <h2>Log In</h2>
                 <div class="form-floating mb-3">
-                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                    <label for="floatingInput">Email address</label>
+                    <input type="email" class="form-control" id="loginEmail" placeholder="name@example.com">
+                    <label for="loginEmail">Email address</label>
                   </div>
                   <div class="form-floating">
-                    <input type="password" class="form-control" id="floatingPassword" placeholder="Password">
-                    <label for="floatingPassword">Password</label>
+                    <input type="password" class="form-control" id="loginPassword" placeholder="Password">
+                    <label for="loginPassword">Password</label>
                   </div>
-                  <span> Don't have account? <button onclick="showsignUP()">Sign Up Now</button> </span>
-                  <button>Login</button>
+                  <span>Don't have an account? <button type="button" onclick="showSignUp()">Sign up</button></span>
+                  <button type="button">Log in</button>
             </form>
             
-            <form action="" class="signup">
+            <form action="" class="signup" id="signup">
                 <h2>Sign Up</h2>
                 <div class="form-floating mb-3">
-                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                    <label for="floatingInput">First Name</label>
+                    <input type="text" class="form-control" id="firstName" placeholder="First name">
+                    <label for="firstName">First name</label>
                   </div>
                 <div class="form-floating mb-3">
-                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                    <label for="floatingInput">Last</label>
+                    <input type="text" class="form-control" id="lastName" placeholder="Last name">
+                    <label for="lastName">Last name</label>
                   </div>
                   <div class="row">
                     <div class="col-md-6 mb-3">
-                        <select class="form-select" id="validationDefault04" required>
+                        <select class="form-select" id="sectionSelect" required>
                           <option selected disabled value="">Section</option>
                           <option>Ritchie</option>
                           <option>Babage</option>
@@ -121,7 +122,7 @@ button {
                         </select>
                       </div>
                       <div class="col-md-6 ">
-                        <select class="form-select " id="validationDefault04" required>
+                        <select class="form-select " id="sexSelect" required>
                           <option selected disabled value="">Sex</option>
                           <option>Male</option>
                           <option>Female</option>
@@ -130,15 +131,15 @@ button {
                   </div>
                   
                 <div class="form-floating mb-3">
-                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                    <label for="floatingInput">Email address</label>
+                    <input type="email" class="form-control" id="signupEmail" placeholder="name@example.com">
+                    <label for="signupEmail">Email address</label>
                   </div>
                   <div class="form-floating">
-                    <input type="password" class="form-control" id="floatingPassword" placeholder="Password">
-                    <label for="floatingPassword">Password</label>
+                    <input type="password" class="form-control" id="signupPassword" placeholder="Password">
+                    <label for="signupPassword">Password</label>
                   </div>
-                  <span> Don't have account? <button onclick="showsignUP()">Sign Up Now</button> </span>
-                  <button>Login</button>
+                  <span>Already have an account? <button type="button" onclick="showLogin()">Log in</button></span>
+                  <button type="button">Create account</button>
             </form>
         </div>
 
@@ -148,6 +149,14 @@ button {
         function toggleMenu() {
             var navbarLinks = document.querySelector('.navbar-links');
             navbarLinks.classList.toggle('show-links');
+        }
+        function showSignUp() {
+            document.querySelector('.formContainer form:not(.signup)').style.display = 'none';
+            document.querySelector('.formContainer form.signup').style.display = 'block';
+        }
+        function showLogin() {
+            document.querySelector('.formContainer form.signup').style.display = 'none';
+            document.querySelector('.formContainer form:not(.signup)').style.display = 'block';
         }
     </script>
 </body>
